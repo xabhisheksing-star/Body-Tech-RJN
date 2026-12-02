@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #050506;
+  --bg-surface: #0b0d10;
+  --bg-steel: #14171c;
+  --border-steel: rgba(255, 255, 255, 0.1);
+  --border-yellow: rgba(223, 215, 44, 0.42);
+  --accent-yellow: #dfd72c;
+  --accent-lime: #e8ef3d;
+  --ink-primary: #f5f6f8;
+  --ink-muted: #9da4b0;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  background-color: var(--bg-obsidian);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.canvas-touch-pan-y,
+.canvas-touch-pan-y canvas {
+  touch-action: pan-y !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--ink-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+/* Industrial architectural grid texture */
+.bg-industrial-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-brushed-metal {
+  background-color: #0b0d10;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.015) 0px,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* High-contrast keyboard focus ring */
+:where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent-lime);
+  outline-offset: 3px;
+}
+
+/* Visually hidden utility keeping accessibility tree intact */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Deferred off-screen heavy 3D canvas containers (kept off text/ScrollTrigger sections) */
+.canvas-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 192px;
+}
+
+/* Form validation after interaction using :user-invalid / :user-valid */
+.gym-input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  background-color: #0e1116;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--ink-primary);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.gym-input:hover {
+  border-color: rgba(223, 215, 44, 0.45);
+}
+
+.gym-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #f87171;
+  background-color: rgba(239, 68, 68, 0.08);
+}
+
+.gym-input:is(:user-valid, .user-valid-fallback) {
+  border-color: rgba(223, 215, 44, 0.72);
+}
+
+.field-error {
+  display: none;
+  color: #fca5a5;
+  font-size: 0.875rem;
+  margin-top: 0.375rem;
+}
+
+.gym-input:is(:user-invalid, .user-invalid-fallback) + .field-error,
+.field-error[data-visible="true"] {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+/* Subtle pulsing marker respecting reduced motion */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.hotspot-pulse {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+}
