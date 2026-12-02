@@ -391,7 +391,7 @@ export function InfiniteReelCarousel({
           }
         }}
         style={{ touchAction: "pan-y", perspective: "1300px" }}
-        className={`relative z-10 my-4 flex min-h-[420px] w-full flex-1 select-none items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#dfd72c] sm:min-h-[600px] lg:min-h-[680px] ${
+        className={`relative z-10 my-4 flex min-h-[460px] w-full flex-1 select-none items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#dfd72c] sm:min-h-[650px] lg:min-h-[730px] ${
           isDragging ? "cursor-grabbing" : "cursor-grab"
         }`}
       >
@@ -407,14 +407,14 @@ export function InfiniteReelCarousel({
               }}
               aria-roledescription="slide"
               aria-label={`${idx + 1} of ${count}: ${item.title}`}
-              className={`absolute w-[196px] overflow-hidden rounded-2xl border bg-black will-change-transform sm:w-[290px] lg:w-[340px] xl:w-[370px] ${
+              className={`absolute w-[228px] overflow-hidden rounded-2xl border bg-black will-change-transform sm:w-[325px] lg:w-[385px] xl:w-[415px] ${
                 isFront
                   ? "border-[#dfd72c]/85 shadow-[0_24px_85px_rgba(223,215,44,0.4)]"
                   : "border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.8)]"
               }`}
             >
-                {/* Pure Video / Media Surface Only */}
-                <div className="relative aspect-[9/15] w-full overflow-hidden bg-black">
+                {/* Pure Video / Media Surface Only (Instagram header/footer chrome cropped cleanly) */}
+                <div className="relative aspect-[9/16] w-full overflow-hidden bg-black">
                   {item.mediaType === "instagram" && (
                     <iframe
                       src={item.embedUrl}
@@ -423,7 +423,7 @@ export function InfiniteReelCarousel({
                       tabIndex={isPlaying ? 0 : -1}
                       allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
                       allowFullScreen
-                      className={`h-full w-full border-0 bg-black ${
+                      className={`-ml-[2px] -mt-[56px] h-[calc(100%+168px)] w-[calc(100%+4px)] border-0 bg-black ${
                         isPlaying ? "pointer-events-auto" : "pointer-events-none"
                       }`}
                     />
