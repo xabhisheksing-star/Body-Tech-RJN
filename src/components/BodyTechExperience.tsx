@@ -5,7 +5,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import type { CameraPresetId, ZoneId } from "@/data/gym-config";
-import { useIsMobile } from "@/hooks/useClientEnv";
 import type { RenderQuality } from "@/lib/webgl";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { CursorTrail } from "@/components/ui/CursorTrail";
@@ -26,14 +25,13 @@ export function BodyTechExperience() {
   const progressBarRef = useRef<HTMLDivElement | null>(null);
   const heroScrollProgressRef = useRef<number>(0);
   const lenisRef = useRef<Lenis | null>(null);
-  const isMobile = useIsMobile();
   const [activeZone, setActiveZone] = useState<ZoneId>("workout-floor");
   const [activePreset, setActivePreset] = useState<CameraPresetId>("overview");
   const [transitionNonce, setTransitionNonce] = useState<number>(0);
   const [qualityOverride, setQualityOverride] = useState<RenderQuality | null>(null);
   const [preferredZone, setPreferredZone] = useState<string | undefined>(undefined);
 
-  const quality: RenderQuality = qualityOverride ?? (isMobile ? "balanced" : "high");
+  const quality: RenderQuality = qualityOverride ?? "high";
 
   useEffect(() => {
     const root = rootRef.current;

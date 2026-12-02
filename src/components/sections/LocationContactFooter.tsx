@@ -25,17 +25,17 @@ export function LocationSection() {
         >
           <div className="absolute left-1/3 top-1/4 h-80 w-80 rounded-full bg-[#38bdf8]/10 blur-[120px]" />
         </div>
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-stretch gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-[0.95fr_1.05fr] items-stretch gap-2.5 sm:gap-8 lg:grid-cols-[0.9fr_1.1fr]">
             <div className="gsap-parallax-slow flex flex-col">
-              <div className="gsap-reveal flex flex-1 flex-col justify-between rounded-2xl border border-white/12 bg-[#0c0e13] p-6 sm:p-8">
+              <div className="gsap-reveal flex flex-1 flex-col justify-between rounded-2xl border border-white/12 bg-[#0c0e13] p-3 sm:p-8">
               <div>
-                <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.24em] text-[#dfd72c]">
+                <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.2em] text-[#dfd72c] sm:text-xs sm:tracking-[0.24em]">
                   Visit The Gym
                 </p>
                 <h2
                   id="location-heading"
-                  className="font-display mt-2 text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl"
+                  className="font-display mt-1.5 text-xl font-extrabold uppercase tracking-tight text-white sm:mt-2 sm:text-5xl"
                 >
                   FIND US IN <span className="text-[#dfd72c]">RAJNANDGAON</span>
                 </h2>
@@ -117,10 +117,10 @@ export function SiteFooter() {
       {/* Contact & Footer */}
       <footer
         id="contact"
-        className="border-t border-white/10 bg-[#050506] pb-24 pt-16 md:pb-12"
+        className="border-t border-white/10 bg-[#050506] py-14 sm:py-16"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 md:grid-cols-3">
+        <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-3 gap-3 sm:gap-8">
             {/* Brand Block */}
             <div>
               <div className="flex items-center gap-3">
@@ -251,63 +251,6 @@ export function SiteFooter() {
           </div>
         </div>
       </footer>
-
-      {/* Mobile Sticky Action Bar (Call / WhatsApp active automatically once verified numbers are set) */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-[#050506]/95 px-3 py-2 backdrop-blur-md md:hidden">
-        <div className="mx-auto grid max-w-md grid-cols-3 gap-2">
-          {telHref ? (
-            <a
-              href={telHref}
-              className="flex min-h-11 items-center justify-center gap-1.5 rounded-md border border-white/15 bg-white/5 text-xs font-bold text-white"
-            >
-              <Phone className="h-3.5 w-3.5 text-[#dfd72c]" aria-hidden="true" />
-              Call
-            </a>
-          ) : (
-            <a
-              href={GYM_CONFIG.location.mapsShortUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex min-h-11 items-center justify-center gap-1.5 rounded-md border border-white/15 bg-white/5 text-xs font-bold text-white"
-            >
-              <Navigation className="h-3.5 w-3.5 text-[#dfd72c]" aria-hidden="true" />
-              Directions
-            </a>
-          )}
-
-          {whatsappUrl ? (
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex min-h-11 items-center justify-center gap-1.5 rounded-md border border-white/15 bg-white/5 text-xs font-bold text-white"
-            >
-              <MessageCircle
-                className="h-3.5 w-3.5 text-[#dfd72c]"
-                aria-hidden="true"
-              />
-              WhatsApp
-            </a>
-          ) : (
-            <a
-              href={GYM_CONFIG.social.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex min-h-11 items-center justify-center gap-1.5 rounded-md border border-white/15 bg-white/5 text-xs font-bold text-white"
-            >
-              <InstagramIcon className="h-3.5 w-3.5 text-[#dfd72c]" />
-              Instagram
-            </a>
-          )}
-
-          <a
-            href="#enquire"
-            className="flex min-h-11 items-center justify-center rounded-md bg-[#dfd72c] text-xs font-extrabold uppercase tracking-wider text-black"
-          >
-            Enquire
-          </a>
-        </div>
-      </div>
     </>
   );
 }

@@ -60,7 +60,7 @@ export function InfiniteReelCarousel({
       const stageWidth = stageRef.current?.offsetWidth ?? 1280;
       const spreadX =
         stageWidth < 640
-          ? stageWidth * 0.145
+          ? stageWidth * 0.175
           : Math.min(Math.max(stageWidth * 0.195, 110), 290);
 
       for (let i = 0; i < count; i += 1) {
@@ -222,7 +222,7 @@ export function InfiniteReelCarousel({
       const stageWidth = stageRef.current?.offsetWidth ?? 1280;
       const pxPerStep =
         stageWidth < 640
-          ? stageWidth * 0.145
+          ? stageWidth * 0.175
           : Math.min(Math.max(stageWidth * 0.195, 110), 290);
 
       let lastX = e.clientX;
@@ -407,7 +407,7 @@ export function InfiniteReelCarousel({
               }}
               aria-roledescription="slide"
               aria-label={`${idx + 1} of ${count}: ${item.title}`}
-              className={`absolute w-[208px] overflow-hidden rounded-2xl border bg-black will-change-transform sm:w-[290px] lg:w-[340px] xl:w-[370px] ${
+              className={`absolute w-[196px] overflow-hidden rounded-2xl border bg-black will-change-transform sm:w-[290px] lg:w-[340px] xl:w-[370px] ${
                 isFront
                   ? "border-[#dfd72c]/85 shadow-[0_24px_85px_rgba(223,215,44,0.4)]"
                   : "border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.8)]"

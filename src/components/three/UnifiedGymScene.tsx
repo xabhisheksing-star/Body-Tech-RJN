@@ -79,9 +79,11 @@ interface UnifiedGymSceneProps {
 
 function FirstPersonController({
   enabled,
+  disableRotate,
   moveVectorRef,
 }: {
   enabled: boolean;
+  disableRotate?: boolean;
   moveVectorRef: React.MutableRefObject<{ forward: number; strafe: number }>;
 }) {
   const gl = useThree((s) => s.gl);
@@ -111,6 +113,7 @@ function FirstPersonController({
 
     const dom = gl.domElement;
     const onPointerDown = (e: PointerEvent) => {
+      if (disableRotate) return;
       draggingRef.current = true;
       lastPointerRef.current = { x: e.clientX, y: e.clientY };
     };
@@ -143,7 +146,7 @@ function FirstPersonController({
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);
     };
-  }, [enabled, gl]);
+  }, [enabled, gl, disableRotate]);
 
   useFrame((state, rawDelta) => {
     if (!enabled) return;
@@ -231,14 +234,23 @@ function GymWorldDirector({
   showHotspots,
   reducedMotion,
   quality,
+  isMobile,
   moveVectorRef,
   heroScrollProgressRef,
   onSelectZone,
-}: Omit<UnifiedGymSceneProps, "isActive">) {
+}: Omit<UnifiedGymSceneProps, "isActive"> & { isMobile: boolean }) {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const orbitAnimatingRef = useRef(false);
-  const desiredOrbitPos = useRef(new THREE.Vector3(...HERO_CHAPTERS[0].position));
-  const desiredOrbitTarget = useRef(new THREE.Vector3(...HERO_CHAPTERS[0].target));
+  const desiredOrbitPos = useRef(
+    new THREE.Vector3(
+      ...(isMobile ? [0.2, 4.8, 15.2] : HERO_CHAPTERS[0].position)
+    )
+  );
+  const desiredOrbitTarget = useRef(
+    new THREE.Vector3(
+      ...(isMobile ? [0, 1.35, -2.5] : HERO_CHAPTERS[0].target)
+    )
+  );
   const lastChapterIndex = useRef(chapterIndex);
   const lastTransitionNonce = useRef(transitionNonce);
   const smoothedScrollRef = useRef(0);
@@ -303,8 +315,8 @@ function GymWorldDirector({
       return;
     }
 
-    // Incremental scroll-linked architectural fly-through across sticky hero stage
-    if (!reducedMotion && heroScrollProgressRef) {
+    // Incremental scroll-linked architectural fly-through across sticky hero stage (desktop)
+    if (!reducedMotion && !isMobile && heroScrollProgressRef) {
       const targetScroll = THREE.MathUtils.clamp(heroScrollProgressRef.current, 0, 1);
       const prevScroll = smoothedScrollRef.current;
       const nextScroll = THREE.MathUtils.lerp(
@@ -504,16 +516,17 @@ function GymWorldDirector({
         <OrbitControls
           ref={controlsRef}
           makeDefault
-          target={HERO_CHAPTERS[0].target}
+          target={isMobile ? [0, 1.35, -2.5] : HERO_CHAPTERS[0].target}
           enableDamping
           dampingFactor={0.07}
+          enableRotate={!isMobile}
           enableZoom={wheelZoomEnabled}
           enablePan={true}
           panSpeed={0.65}
           rotateSpeed={0.72}
           zoomSpeed={0.85}
           minDistance={3.0}
-          maxDistance={26}
+          maxDistance={32}
           minPolarAngle={0.18}
           maxPolarAngle={Math.PI / 2 - 0.05}
         />
@@ -521,6 +534,7 @@ function GymWorldDirector({
 
       <FirstPersonController
         enabled={navMode === "first-person"}
+        disableRotate={isMobile}
         moveVectorRef={moveVectorRef}
       />
 
@@ -534,12 +548,13 @@ export default function UnifiedGymScene(props: UnifiedGymSceneProps) {
 
   return (
     <Canvas
+      key={isMobile ? "mobile" : "desktop"}
       shadows={props.quality === "lite" ? false : "percentage"}
       dpr={getAdaptiveDpr(props.quality, isMobile)}
       frameloop={props.isActive ? "always" : "never"}
       camera={{
-        position: HERO_CHAPTERS[0].position,
-        fov: isMobile ? 54 : 44,
+        position: isMobile ? [0.2, 4.8, 15.2] : HERO_CHAPTERS[0].position,
+        fov: isMobile ? 74 : 44,
         near: 0.1,
         far: 95,
       }}
@@ -566,6 +581,7 @@ export default function UnifiedGymScene(props: UnifiedGymSceneProps) {
         showHotspots={props.showHotspots}
         reducedMotion={props.reducedMotion}
         quality={props.quality}
+        isMobile={isMobile}
         moveVectorRef={props.moveVectorRef}
         heroScrollProgressRef={props.heroScrollProgressRef}
         onSelectZone={props.onSelectZone}

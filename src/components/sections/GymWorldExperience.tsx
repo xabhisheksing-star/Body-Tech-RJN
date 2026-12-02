@@ -678,8 +678,8 @@ export function GymWorldExperience({
             })}
           </div>
 
-          <div className="mt-6 grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
-            <div className="gsap-stagger-grid grid gap-3 sm:grid-cols-2">
+          <div className="mt-6 grid grid-cols-[1.15fr_0.85fr] gap-2.5 sm:gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="gsap-stagger-grid grid grid-cols-2 gap-2 sm:gap-3">
               {GYM_CONFIG.zones.map((z) => {
                 const selected = z.id === activeZone;
                 return (
