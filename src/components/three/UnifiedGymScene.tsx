@@ -30,8 +30,8 @@ export interface HeroChapterTarget {
 export const HERO_CHAPTERS: HeroChapterTarget[] = [
   {
     id: "arrival",
-    position: [0.15, 2.05, 8.8],
-    target: [0, 1.75, -7.2],
+    position: [0.5, 4.4, 9.8],
+    target: [0, 1.15, -2.5],
     doorsOpen: true,
   },
   {
@@ -243,12 +243,12 @@ function GymWorldDirector({
   const orbitAnimatingRef = useRef(false);
   const desiredOrbitPos = useRef(
     new THREE.Vector3(
-      ...(isMobile ? [0.15, 2.35, 13.8] : HERO_CHAPTERS[0].position)
+      ...(isMobile ? [0.4, 5.2, 13.8] : HERO_CHAPTERS[0].position)
     )
   );
   const desiredOrbitTarget = useRef(
     new THREE.Vector3(
-      ...(isMobile ? [0, 1.85, -7.2] : HERO_CHAPTERS[0].target)
+      ...(isMobile ? [0, 1.15, -2.5] : HERO_CHAPTERS[0].target)
     )
   );
   const lastChapterIndex = useRef(chapterIndex);
@@ -315,8 +315,8 @@ function GymWorldDirector({
       return;
     }
 
-    // Incremental scroll-linked architectural fly-through across sticky hero stage (desktop)
-    if (!reducedMotion && !isMobile && heroScrollProgressRef) {
+    // Incremental scroll-linked architectural fly-through across sticky hero stage
+    if (!reducedMotion && heroScrollProgressRef) {
       const targetScroll = THREE.MathUtils.clamp(heroScrollProgressRef.current, 0, 1);
       const prevScroll = smoothedScrollRef.current;
       const nextScroll = THREE.MathUtils.lerp(
@@ -516,10 +516,10 @@ function GymWorldDirector({
         <OrbitControls
           ref={controlsRef}
           makeDefault
-          target={isMobile ? [0, 1.85, -7.2] : HERO_CHAPTERS[0].target}
+          target={isMobile ? [0, 1.15, -2.5] : HERO_CHAPTERS[0].target}
           enableDamping
           dampingFactor={0.07}
-          enableRotate={!isMobile}
+          enableRotate={true}
           enableZoom={wheelZoomEnabled}
           enablePan={true}
           panSpeed={0.65}
@@ -553,7 +553,7 @@ export default function UnifiedGymScene(props: UnifiedGymSceneProps) {
       dpr={getAdaptiveDpr(props.quality, isMobile)}
       frameloop={props.isActive ? "always" : "never"}
       camera={{
-        position: isMobile ? [0.15, 2.35, 13.8] : HERO_CHAPTERS[0].position,
+        position: isMobile ? [0.4, 5.2, 13.8] : HERO_CHAPTERS[0].position,
         fov: isMobile ? 70 : 44,
         near: 0.1,
         far: 95,
