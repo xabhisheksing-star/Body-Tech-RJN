@@ -257,7 +257,7 @@ export function GymWorldExperience({
 
         {/* Chapter-Based Floating Glass Overlays (exact reference composition) */}
         {!clean3DOnly && show3D && (
-          <div className="hero-scroll-overlay pointer-events-none relative z-20 mx-auto my-auto w-full max-w-6xl px-12 sm:px-20">
+          <div className="hero-scroll-overlay pointer-events-none relative z-20 mx-auto mb-6 mt-auto w-full max-w-6xl px-12 sm:my-auto sm:px-20">
             {/* Chapter 0 (frame_01): Crisp minimal left editorial headline */}
             {chapterIndex === 0 && (
               <div className="max-w-lg">

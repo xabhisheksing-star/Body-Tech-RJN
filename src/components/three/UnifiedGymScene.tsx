@@ -243,12 +243,12 @@ function GymWorldDirector({
   const orbitAnimatingRef = useRef(false);
   const desiredOrbitPos = useRef(
     new THREE.Vector3(
-      ...(isMobile ? [0.4, 5.2, 13.8] : HERO_CHAPTERS[0].position)
+      ...(isMobile ? [0.15, 2.55, 9.2] : HERO_CHAPTERS[0].position)
     )
   );
   const desiredOrbitTarget = useRef(
     new THREE.Vector3(
-      ...(isMobile ? [0, 1.15, -2.5] : HERO_CHAPTERS[0].target)
+      ...(isMobile ? [0, 1.35, -7.2] : HERO_CHAPTERS[0].target)
     )
   );
   const lastChapterIndex = useRef(chapterIndex);
@@ -315,8 +315,8 @@ function GymWorldDirector({
       return;
     }
 
-    // Incremental scroll-linked architectural fly-through across sticky hero stage
-    if (!reducedMotion && heroScrollProgressRef) {
+    // Incremental scroll-linked architectural fly-through across sticky hero stage (desktop only)
+    if (!reducedMotion && !isMobile && heroScrollProgressRef) {
       const targetScroll = THREE.MathUtils.clamp(heroScrollProgressRef.current, 0, 1);
       const prevScroll = smoothedScrollRef.current;
       const nextScroll = THREE.MathUtils.lerp(
@@ -516,12 +516,12 @@ function GymWorldDirector({
         <OrbitControls
           ref={controlsRef}
           makeDefault
-          target={isMobile ? [0, 1.15, -2.5] : HERO_CHAPTERS[0].target}
+          target={isMobile ? [0, 1.35, -7.2] : HERO_CHAPTERS[0].target}
           enableDamping
           dampingFactor={0.07}
-          enableRotate={true}
-          enableZoom={wheelZoomEnabled}
-          enablePan={true}
+          enableRotate={!isMobile}
+          enableZoom={isMobile ? false : wheelZoomEnabled}
+          enablePan={!isMobile}
           panSpeed={0.65}
           rotateSpeed={0.72}
           zoomSpeed={0.85}
@@ -553,8 +553,8 @@ export default function UnifiedGymScene(props: UnifiedGymSceneProps) {
       dpr={getAdaptiveDpr(props.quality, isMobile)}
       frameloop={props.isActive ? "always" : "never"}
       camera={{
-        position: isMobile ? [0.4, 5.2, 13.8] : HERO_CHAPTERS[0].position,
-        fov: isMobile ? 70 : 44,
+        position: isMobile ? [0.15, 2.55, 9.2] : HERO_CHAPTERS[0].position,
+        fov: isMobile ? 64 : 44,
         near: 0.1,
         far: 95,
       }}
