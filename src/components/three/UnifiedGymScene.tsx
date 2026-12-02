@@ -243,12 +243,12 @@ function GymWorldDirector({
   const orbitAnimatingRef = useRef(false);
   const desiredOrbitPos = useRef(
     new THREE.Vector3(
-      ...(isMobile ? [0.2, 4.8, 15.2] : HERO_CHAPTERS[0].position)
+      ...(isMobile ? [0.15, 2.35, 13.8] : HERO_CHAPTERS[0].position)
     )
   );
   const desiredOrbitTarget = useRef(
     new THREE.Vector3(
-      ...(isMobile ? [0, 1.35, -2.5] : HERO_CHAPTERS[0].target)
+      ...(isMobile ? [0, 1.85, -7.2] : HERO_CHAPTERS[0].target)
     )
   );
   const lastChapterIndex = useRef(chapterIndex);
@@ -516,7 +516,7 @@ function GymWorldDirector({
         <OrbitControls
           ref={controlsRef}
           makeDefault
-          target={isMobile ? [0, 1.35, -2.5] : HERO_CHAPTERS[0].target}
+          target={isMobile ? [0, 1.85, -7.2] : HERO_CHAPTERS[0].target}
           enableDamping
           dampingFactor={0.07}
           enableRotate={!isMobile}
@@ -553,8 +553,8 @@ export default function UnifiedGymScene(props: UnifiedGymSceneProps) {
       dpr={getAdaptiveDpr(props.quality, isMobile)}
       frameloop={props.isActive ? "always" : "never"}
       camera={{
-        position: isMobile ? [0.2, 4.8, 15.2] : HERO_CHAPTERS[0].position,
-        fov: isMobile ? 74 : 44,
+        position: isMobile ? [0.15, 2.35, 13.8] : HERO_CHAPTERS[0].position,
+        fov: isMobile ? 70 : 44,
         near: 0.1,
         far: 95,
       }}

@@ -25,17 +25,17 @@ export function LocationSection() {
         >
           <div className="absolute left-1/3 top-1/4 h-80 w-80 rounded-full bg-[#38bdf8]/10 blur-[120px]" />
         </div>
-        <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-[0.95fr_1.05fr] items-stretch gap-2.5 sm:gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[0.9fr_1.1fr]">
             <div className="gsap-parallax-slow flex flex-col">
-              <div className="gsap-reveal flex flex-1 flex-col justify-between rounded-2xl border border-white/12 bg-[#0c0e13] p-3 sm:p-8">
+              <div className="gsap-reveal flex flex-1 flex-col justify-between rounded-2xl border border-white/12 bg-[#0c0e13] p-6 sm:p-8">
               <div>
-                <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.2em] text-[#dfd72c] sm:text-xs sm:tracking-[0.24em]">
+                <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.24em] text-[#dfd72c]">
                   Visit The Gym
                 </p>
                 <h2
                   id="location-heading"
-                  className="font-display mt-1.5 text-xl font-extrabold uppercase tracking-tight text-white sm:mt-2 sm:text-5xl"
+                  className="font-display mt-2 text-3xl font-extrabold uppercase tracking-tight text-white sm:text-5xl"
                 >
                   FIND US IN <span className="text-[#dfd72c]">RAJNANDGAON</span>
                 </h2>
@@ -119,8 +119,8 @@ export function SiteFooter() {
         id="contact"
         className="border-t border-white/10 bg-[#050506] py-14 sm:py-16"
       >
-        <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-3 gap-3 sm:gap-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {/* Brand Block */}
             <div>
               <div className="flex items-center gap-3">

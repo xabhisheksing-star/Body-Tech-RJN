@@ -169,7 +169,7 @@ export function MembershipPlansSection({
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-2.5 sm:mt-12 sm:gap-6 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {plans.map((plan, index) => {
             const isFeatured = Boolean(plan.featured);
             const savings = plan.startPriceInr - plan.priceInr;
@@ -182,7 +182,7 @@ export function MembershipPlansSection({
                 }}
                 onMouseMove={(e) => handleCardMouseMove(e, index)}
                 onMouseLeave={() => handleCardMouseLeave(index)}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-3.5 transition-[border-color,box-shadow,transform] duration-300 ease-out will-change-transform sm:p-6 ${
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-5 transition-[border-color,box-shadow,transform] duration-300 ease-out will-change-transform sm:p-6 ${
                   isFeatured
                     ? "border-[#dfd72c]/80 bg-gradient-to-b from-[#17180d] via-[#0c0e14] to-[#08090d] shadow-[0_24px_80px_rgba(223,215,44,0.22)]"
                     : "border-white/15 bg-gradient-to-b from-[#11141c] to-[#080a0f] hover:border-[#dfd72c]/60 hover:shadow-[0_20px_60px_rgba(223,215,44,0.12)]"

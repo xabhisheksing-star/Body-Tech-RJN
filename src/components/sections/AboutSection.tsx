@@ -79,7 +79,7 @@ export function AboutSection() {
         {/* Part 2: Owner & Leadership Profile (Amit Ajmani) */}
         <div
           id="owner-profile"
-          className="mt-10 grid grid-cols-[0.76fr_1.24fr] items-center gap-3 overflow-hidden sm:mt-12 sm:gap-10 lg:mt-16 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14"
+          className="mt-10 grid grid-cols-1 items-center gap-8 overflow-hidden sm:mt-12 sm:gap-10 lg:mt-16 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14"
         >
           {/* Portrait Frame */}
           <div className="gsap-parallax-slow">
@@ -119,38 +119,38 @@ export function AboutSection() {
           {/* Verified Roles & Biography */}
           <div className="gsap-parallax-reverse">
             <div className="gsap-reveal-right">
-              <p className="font-mono-tech text-[9px] font-semibold uppercase tracking-[0.18em] text-[#dfd72c] sm:text-xs sm:tracking-[0.24em]">
+              <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.24em] text-[#dfd72c]">
                 {owner.eyebrow}
               </p>
-              <h3 className="font-display mt-1.5 text-xl font-extrabold uppercase tracking-tight text-white sm:mt-2 sm:text-5xl">
+              <h3 className="font-display mt-2 text-3xl font-extrabold uppercase tracking-tight text-white sm:text-5xl">
                 MEET <span className="text-[#dfd72c]">{owner.name.toUpperCase()}</span>
               </h3>
-              <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-zinc-300 sm:mt-4 sm:text-base">
+              <p className="mt-4 max-w-2xl text-justify text-sm leading-relaxed text-zinc-300 sm:text-left sm:text-base">
                 {owner.bio}
               </p>
 
-              <div className="gsap-stagger-grid mt-4 grid grid-cols-2 gap-2 sm:mt-7 sm:gap-4">
+              <div className="gsap-stagger-grid mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
                 {owner.credentials.map((cred, index) => {
                   const Icon = CREDENTIAL_ICONS[index] ?? Award;
                   return (
                     <article
                       key={cred.tag}
-                      className="gsap-stagger-card bg-brushed-metal flex flex-col justify-between rounded-xl border border-white/12 p-2.5 transition-colors hover:border-[#dfd72c]/55 sm:p-5"
+                      className="gsap-stagger-card bg-brushed-metal flex flex-col justify-between rounded-xl border border-white/12 p-4 transition-colors hover:border-[#dfd72c]/55 sm:p-5"
                     >
-                      <div className="flex items-center justify-between gap-1.5 sm:gap-2">
-                        <span className="font-mono-tech text-[8px] font-bold uppercase tracking-[0.14em] text-[#dfd72c] sm:text-[10px] sm:tracking-[0.2em]">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.2em] text-[#dfd72c]">
                           {cred.tag}
                         </span>
                         <Icon
-                          className="h-3.5 w-3.5 shrink-0 text-[#dfd72c] sm:h-4 sm:w-4"
+                          className="h-4 w-4 shrink-0 text-[#dfd72c]"
                           aria-hidden="true"
                         />
                       </div>
-                      <div className="mt-1.5 sm:mt-2.5">
-                        <h4 className="font-display text-xs font-extrabold uppercase leading-snug tracking-wide text-white sm:text-xl">
+                      <div className="mt-2.5">
+                        <h4 className="font-display text-xl font-extrabold uppercase leading-snug tracking-wide text-white">
                           {cred.title}
                         </h4>
-                        <p className="mt-0.5 text-[10px] leading-snug text-zinc-400 sm:mt-1 sm:text-xs sm:leading-relaxed">
+                        <p className="mt-1 text-justify text-xs leading-relaxed text-zinc-400 sm:text-left">
                           {cred.subtitle}
                         </p>
                       </div>

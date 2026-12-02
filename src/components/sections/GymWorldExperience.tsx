@@ -678,8 +678,8 @@ export function GymWorldExperience({
             })}
           </div>
 
-          <div className="mt-6 grid grid-cols-[1.15fr_0.85fr] gap-2.5 sm:gap-5 lg:grid-cols-[1.2fr_0.8fr]">
-            <div className="gsap-stagger-grid grid grid-cols-2 gap-2 sm:gap-3">
+          <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="gsap-stagger-grid grid grid-cols-1 gap-3 sm:grid-cols-2">
               {GYM_CONFIG.zones.map((z) => {
                 const selected = z.id === activeZone;
                 return (
@@ -742,7 +742,7 @@ export function GymWorldExperience({
                 <p className="mt-1 text-sm font-medium text-[#e6d67a]">
                   {currentZone.tagline}
                 </p>
-                <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
+                <p className="mt-2.5 text-justify text-sm leading-relaxed text-zinc-300 sm:text-left">
                   {currentZone.description}
                 </p>
 

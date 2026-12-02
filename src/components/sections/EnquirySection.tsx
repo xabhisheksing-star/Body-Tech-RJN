@@ -149,19 +149,19 @@ export function EnquirySection({ preferredZone }: EnquirySectionProps) {
         <div className="absolute -left-24 top-1/3 h-80 w-80 rounded-full bg-[#ef4444]/10 blur-[120px]" />
         <div className="absolute -right-24 bottom-1/4 h-80 w-80 rounded-full bg-[#dfd72c]/10 blur-[120px]" />
       </div>
-      <div className="mx-auto grid max-w-7xl grid-cols-[0.82fr_1.18fr] gap-3 px-3 sm:gap-10 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:px-8">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:gap-10 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:px-8">
         <div className="gsap-parallax-slow">
           <div className="gsap-reveal">
-            <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.2em] text-[#dfd72c] sm:text-xs sm:tracking-[0.24em]">
+            <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.24em] text-[#dfd72c]">
               Membership Desk
             </p>
           <h2
             id="enquiry-heading"
-            className="font-display mt-1.5 text-2xl font-extrabold uppercase tracking-tight text-white sm:mt-2 sm:text-5xl"
+            className="font-display mt-2 text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl"
           >
             MEMBERSHIP <span className="text-[#dfd72c]">ENQUIRY</span>
           </h2>
-          <p className="mt-2.5 max-w-lg text-[11px] leading-relaxed text-zinc-300 sm:mt-4 sm:text-base">
+          <p className="mt-4 max-w-lg text-justify text-sm leading-relaxed text-zinc-300 sm:text-left sm:text-base">
             Share your training goals and preferred plan duration. Our desk on
             Kamala College Rd will confirm batch timings and membership options directly.
           </p>
